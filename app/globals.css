@@ -429,3 +429,22 @@ html[data-theme=dark] .pk h3{color:var(--rose)}
 html[data-theme=dark] .pk.feat{background:linear-gradient(155deg,#6a1a2e,#3a1517)}
 html[data-theme=dark] .pk.feat h3{color:#fff5ed}
 html[data-theme=dark] .card:not(.feat) .ic{background:#3a1a1d}
+
+/* v6: badge fix, dropdown, FAQ, lightbox */
+.pk .badge{position:static;align-self:flex-start;margin-bottom:12px}
+.card .badge{position:absolute}
+.dd{position:relative}
+.dd select{position:absolute;opacity:0;pointer-events:none;height:1px}
+.dd-btn{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;cursor:pointer;display:flex;justify-content:space-between}
+.dd-list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--gold);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.dd-list[hidden]{display:none}
+.dd-list button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:8px;padding:10px;cursor:pointer}
+.dd-list button:hover,.dd-list button:focus-visible,.dd-list [aria-selected=true]{background:var(--gold);color:#2b1214}
+html[data-theme=dark] .dd-btn{background:rgba(255,255,255,.06)}
+.faq-h{margin:56px 0 20px}
+.qa{border-bottom:1px solid var(--line);padding:16px 0;max-width:760px}
+.qa summary{cursor:pointer;font-weight:600}
+.qa p{color:var(--mute);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,5,10,.93);display:grid;place-items:center;padding:20px;border:0;width:100%;cursor:zoom-out}
+.lb img{max-width:100%;max-height:90vh;border-radius:12px}
+.tile{cursor:zoom-in}

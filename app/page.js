@@ -5,7 +5,7 @@ import Script from "next/script";
 const read = (name) =>
   fs.readFileSync(path.join(process.cwd(), "content", `${name}.html`), "utf8");
 
-const sections = ["hero", "services", "film", "work", "pricing", "skin", "about", "reviews", "visit", "book"];
+const sections = ["hero", "services", "film", "work", "pricing", "skin", "about", "reviews", "visit", "faq", "book"];
 
 // display: contents keeps the original layout (sticky header, fixed buttons)
 const Html = ({ html }) => (
