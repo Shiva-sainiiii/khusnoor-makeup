@@ -1,0 +1,122 @@
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target;
+ var t='Hi KhusNoor, I’d like to book.\nName: '+f.n.value+'\nService: '+f.s.value+'\nDate: '+(f.d.value||'not fixed')+'\nLocation: '+(f.l.value||'-');
+ window.open('https://wa.me/918398035918?text='+encodeURIComponent(t),'_blank');
+});
+(function(){
+ /* reduced motion: stop wave morphing */
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.waves animate,.waves animateTransform').forEach(function(n){n.remove()});
+ }
+ /* mobile menu */
+ var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+ function setMenu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false');mb.setAttribute('aria-label',o?'Close menu':'Open menu')}
+ mb.addEventListener('click',function(e){e.stopPropagation();setMenu(!nav.classList.contains('open'))});
+ nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+ document.addEventListener('click',function(e){if(!nav.contains(e.target))setMenu(false)});
+ window.addEventListener('resize',function(){if(window.innerWidth>720)setMenu(false)});
+
+ /* chat assistant (scripted FAQ bot) */
+ var WA='918398035918';
+ var waLink='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi KhusNoor, I have a question.');
+ var KB=[
+  {k:['bridal','bride','dulhan','wedding','shaadi','shadi','marriage','trial'],a:'Bridal makeup is quoted by date and location, because every look is different. It includes a long-wear base, jewellery-matched eyes and hair set with dupatta and veil. A trial is available on request. <a href="#book">Book your date</a> and we will send a quote on WhatsApp.'},
+  {k:['party','glam','engagement','sangeet','hd','basic','premium','price','prices','rate','rates','cost','kitna','charges','pricing'],a:'Party makeup prices: <b>Basic ₹1,499</b>, <b>Premium ₹2,499</b>, <b>HD ₹3,000</b>, <b>Premium HD glam ₹4,000</b>. Home service charges are shared when you book.'},
+  {k:['skin','package','packages','facial','wax','waxing','cleanup','detan','de-tan','bleach','threading','beauty','pamper','glow'],a:'Skin &amp; beauty packages (festival offer): <b>Fresh cleanse ₹999</b>, <b>Soft skin ₹1,499</b>, <b>Brighter you ₹1,999</b>, <b>Pamper ₹2,499</b>. Ask us for the current rates when you book.'},
+  {k:['hair','hairstyle','styling','bun','ponytail','curls','waves'],a:'We do waves, high ponytails, buns and crystal-detail styles, finished with your accessories. Tell us your outfit and we will plan the hairstyle together with your makeup.'},
+  {k:['where','location','area','city','travel','home','service','haryana','delhi','ncr','panipat','kahan'],a:'We come to your home across Haryana and Delhi NCR. Home service charges depend on your location and are shared when you book.'},
+  {k:['book','booking','date','available','availability','appointment','reserve'],a:'Easy! Fill the <a href="#book">booking form</a> and it opens WhatsApp with your details, or call <a href="tel:+918398035918">83980 35918</a>. We confirm availability and the quote on WhatsApp.'},
+  {k:['contact','call','phone','number','whatsapp','instagram','insta','talk'],a:'Call or WhatsApp us on <a href="tel:+918398035918">83980 35918</a>. You can also see our work on Instagram <a href="https://instagram.com/khusnoor_makeup" target="_blank" rel="noopener">@khusnoor_makeup</a>.'},
+  {k:['who','khushi','simran','artist','team','freelance'],a:'KhusNoor is run by freelance artists Khushi and Simran, so you deal directly with the people who do your makeup.'},
+  {k:['product','products','brand','brands'],a:'We use skin-friendly premium brands chosen for long wear and photos.'},
+  {k:['thanks','thank','shukriya','dhanyawad'],a:'You are welcome! 💛 Message us on WhatsApp whenever you are ready to book.'},
+  {k:['hi','hii','hello','hey','namaste'],a:'Hello! 👋 Ask me about bridal makeup, party prices, skin packages or home service.'}
+ ];
+ var fallback='I am not sure about that one. The quickest way is to ask Khushi &amp; Simran directly: <a href="'+waLink+'" target="_blank" rel="noopener">chat on WhatsApp</a>.';
+ var CHIPS=['Bridal makeup','Party prices','Skin packages','Home service','Book a date'];
+ var chat=document.getElementById('chat'),body=document.getElementById('chatBody'),chips=document.getElementById('chips'),
+     fab=document.getElementById('chatFab'),tip=document.getElementById('chatTip'),form=document.getElementById('chatForm'),inp=document.getElementById('chatInput');
+ var greeted=false,opened=false;
+ function add(html,who,asText){var d=document.createElement('div');d.className='msg '+who;if(asText)d.textContent=html;else d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+ function answer(t){
+  var best=null,bs=0;
+  KB.forEach(function(e){var s=0;e.k.forEach(function(k){if(new RegExp('\\b'+k,'i').test(t))s++});if(s>bs){bs=s;best=e}});
+  return best?best.a:fallback;
+ }
+ function ask(t){
+  t=t.trim();if(!t)return;
+  add(t,'me',true);
+  var ty=add('<span class="typing"><i></i><i></i><i></i></span>','bot');
+  setTimeout(function(){ty.remove();add(answer(t),'bot')},650);
+ }
+ CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){ask(c)});chips.appendChild(b)});
+ function openChat(){
+  opened=true;tip.classList.remove('show');
+  chat.classList.add('open');chat.setAttribute('aria-hidden','false');document.body.classList.add('chat-open');
+  if(!greeted){greeted=true;setTimeout(function(){add('Hi! I’m the KhusNoor assistant 💄 Ask me about bridal makeup, party prices, skin packages or home service.','bot')},250)}
+  setTimeout(function(){inp.focus()},300);
+ }
+ function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');document.body.classList.remove('chat-open')}
+ fab.addEventListener('click',openChat);
+ document.getElementById('chatClose').addEventListener('click',closeChat);
+ form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeChat();setMenu(false)}});
+ setTimeout(function(){if(!opened){tip.classList.add('show');setTimeout(function(){tip.classList.remove('show')},6000)}},3500);
+})();
+(function(){
+ var t=[].slice.call(document.querySelectorAll('.rv'));
+ t.forEach(function(el,i){el.style.transitionDelay=((i%4)*90)+'ms'});
+ if(!('IntersectionObserver' in window)){t.forEach(function(el){el.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ t.forEach(function(el){io.observe(el)});
+})();
+(function(){
+ var v=document.getElementById('filmVideo'),b=document.getElementById('filmBtn');if(!v)return;
+ var box=v.parentNode,loaded=false,started=false,tried=0;
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* works even if the page is opened without a trailing slash */
+ var path=location.pathname,dir=/\/$/.test(path)?path:(/\.[a-z0-9]+$/i.test(path)?path.replace(/[^\/]*$/,''):path+'/');
+ var srcs=[dir+'/assets/video.mp4','/assets/video.mp4','//assets/video.mp4'];
+ function setSrc(){v.src=srcs[Math.min(tried,srcs.length-1)];v.load()}
+ function label(t,l){b.innerHTML=t;b.setAttribute('aria-label',l);b.classList.add('show')}
+ function play(){
+  if(!loaded){loaded=true;setSrc()}
+  b.classList.remove('show');
+  try{v.currentTime=0}catch(e){}
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(){if(!v.error)label('&#9654; Play','Play film')});
+ }
+ v.addEventListener('playing',function(){started=true;b.classList.remove('show')});
+ v.addEventListener('ended',function(){label('&#8635; Replay','Replay film')});
+ v.addEventListener('error',function(){
+  if(tried<srcs.length-1){tried++;setSrc();v.play&&v.play().catch(function(){});return}
+  console.warn('KhusNoor: video not found. Check /assets/video.mp4');label('&#9654; Play','Play film');
+ });
+ b.addEventListener('click',function(e){e.stopPropagation();play()});
+ box.addEventListener('click',function(){if(v.ended||(v.paused&&!started))play()});
+ /* if autoplay is blocked or slow, offer the button after 3.5s */
+ function watchdog(){setTimeout(function(){if(!started&&!v.error)label('&#9654; Play','Play film')},3500)}
+ if(reduce||!('IntersectionObserver' in window)){label('&#9654; Play','Play film');return}
+ new IntersectionObserver(function(es,io){es.forEach(function(e){if(e.isIntersecting){io.disconnect();play();watchdog()}})},{threshold:.35,rootMargin:'0px 0px 150px 0px'}).observe(box);
+})();
+(function(){
+ var root=document.documentElement,btn=document.getElementById('themeBtn'),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function sync(){var d=root.getAttribute('data-theme')==='dark';btn.setAttribute('aria-checked',d);btn.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#351719':'#fffaf5'}
+ function set(t){if(t==='dark')root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');try{localStorage.setItem('kn-theme',t)}catch(e){}sync()}
+ btn.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  if(document.startViewTransition&&!reduce){
+   var t=document.startViewTransition(function(){set(next)});
+   t.ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:750,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
+  }else{root.classList.add('theme-anim');set(next);setTimeout(function(){root.classList.remove('theme-anim')},600)}
+ });
+ sync();
+ /* scroll progress */
+ var pg=document.getElementById('prog'),tk=false;
+ function upd(){var h=document.documentElement.scrollHeight-innerHeight;pg.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0);tk=false}
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ /* card spotlight + preselect service */
+ document.querySelectorAll('.card,.pk').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')})});
+ document.querySelectorAll('.more[data-svc]').forEach(function(a){a.addEventListener('click',function(){var sel=document.querySelector('#f select');if(sel)sel.value=a.dataset.svc})});
+})();

@@ -1,3 +1,3 @@
-# Beauty studio website (Next.js)
+# KhusNoor Makeup & Beauty Studio
 
-Content: `lib/data.js`. Service photos `public/` mein daalo aur `image` mein path likho (jaise `/hair.jpg`).
+Content `content/*.html` mein section-wise hai (prices: pricing.html, services: services.html). Photos `public/img/` mein, design `app/globals.css` mein.

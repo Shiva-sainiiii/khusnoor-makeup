@@ -1,37 +1,25 @@
-import { studio, services } from "../lib/data";
+import fs from "fs";
+import path from "path";
+import Script from "next/script";
 
-const chat = (text) =>
-  `https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(text)}`;
+const read = (name) =>
+  fs.readFileSync(path.join(process.cwd(), "content", `${name}.html`), "utf8");
+
+const sections = ["hero", "services", "film", "work", "pricing", "skin", "about", "reviews", "visit", "book"];
+
+// display: contents keeps the original layout (sticky header, fixed buttons)
+const Html = ({ html }) => (
+  <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />
+);
 
 export default function Home() {
   return (
-    <main>
-      <header className="hero">
-        <div>
-          <h1>{studio.name}</h1>
-          <p>{studio.tagline}</p>
-          <a className="btn" href={chat("Hi, I want to book an appointment")}>Book on WhatsApp</a>
-        </div>
-        <video src="/hero.mp4" poster="/hero.jpg" autoPlay muted loop playsInline />
-      </header>
-      <section>
-        <h2>Services and packages</h2>
-        <div className="grid">
-          {services.map((s) => (
-            <article key={s.name}>
-              {s.image ? <img src={s.image} alt={s.name} /> : <div className="ph">Photo coming soon</div>}
-              <h3>{s.name}</h3>
-              <ul>
-                {s.packages.map(([n, p]) => (
-                  <li key={n}><span>{n}</span><strong>{p}</strong></li>
-                ))}
-              </ul>
-              <a href={chat(`Hi, I want to know about ${s.name}`)}>Ask about {s.name.toLowerCase()}</a>
-            </article>
-          ))}
-        </div>
-      </section>
-      <footer>{studio.name}</footer>
-    </main>
+    <>
+      <Html html={read("header")} />
+      <main id="top" dangerouslySetInnerHTML={{ __html: sections.map(read).join("\n") }} />
+      <Html html={read("footer")} />
+      <Html html={read("widgets")} />
+      <Script src="/site.js" strategy="afterInteractive" />
+    </>
   );
 }
