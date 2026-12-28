@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 export default function sitemap() {
-  return [{ url: "https://khusnoor-makeup.vercel.app" }];
+  return [{ url: "https://khusnoormakeup.in" }];
 }

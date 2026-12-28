@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 export default function robots() {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://khusnoor-makeup.vercel.app/sitemap.xml" };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://khusnoormakeup.in/sitemap.xml" };
 }
