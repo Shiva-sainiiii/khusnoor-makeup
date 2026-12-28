@@ -1,7 +1,13 @@
 # KhusNoor Makeup & Beauty Studio
 
-Content `content/*.html` mein section-wise hai (prices: pricing.html, services: services.html). Photos `public/img/` mein, design `app/globals.css` mein.
+## Setup
+1. Supabase > SQL Editor me `supabase.sql` run karein.
+2. Code GitHub par push karein.
+3. Cloudflare > Workers & Pages > Import repo. Worker name: khusnoor-makeup
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+4. Worker > Settings > Variables and Secrets: NEXT_PUBLIC_SITE_URL, SUPABASE_URL, SUPABASE_SERVICE_KEY, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, GEMINI_API_KEY, GEMINI_MODEL, ADMIN_PASSWORD, ADMIN_SECRET
+5. NEXT_PUBLIC_SITE_URL ko Build variables me bhi daalein.
 
-## Cloudflare deploy
-Workers & Pages > Create > Import GitHub repo. Build command: `npm run build`, deploy command: `npx wrangler deploy`.
-Domain: project > Settings > Domains. Domain khusnoormakeup.in se alag ho to code mein search/replace karein.
+Admin panel: /admin
+Prices badalne ke baad chatbot ke liye `lib/facts.js` aur `public/site.js` bhi update karein.

@@ -1,6 +1,7 @@
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();var x=this.elements;
   var t='Hi KhusNoor, I want to book.\nName: '+x.n.value+'\nService: '+x.s.value+'\nDate: '+(x.d.value||'-')+'\nReady by: '+(x.t.value||'-')+'\nPeople: '+(x.p.value||'1')+'\nLocation: '+x.l.value;
+  fetch('/api/lead',{method:'POST',keepalive:true,body:JSON.stringify({name:x.n.value,service:x.s.value,date:x.d.value,location:x.l.value})}).catch(function(){});
   window.open('https://wa.me/918398035918?text='+encodeURIComponent(t),'_blank');
 });
 (function(){
@@ -47,7 +48,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   t=t.trim();if(!t)return;
   add(t,'me',true);
   var ty=add('<span class="typing"><i></i><i></i><i></i></span>','bot');
-  setTimeout(function(){ty.remove();add(answer(t),'bot')},650);
+  fetch('/api/chat',{method:'POST',body:JSON.stringify({message:t})}).then(function(r){return r.json()}).then(function(d){ty.remove();if(d.reply)add(d.reply,'bot',true);else add(answer(t),'bot')}).catch(function(){ty.remove();add(answer(t),'bot')});
  }
  CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){ask(c)});chips.appendChild(b)});
  function openChat(){
@@ -140,3 +141,8 @@ document.getElementById('f').addEventListener('submit',function(e){
       d.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==='Escape')d.remove()};document.body.appendChild(d);d.focus()}
     img.parentNode.addEventListener('click',open);img.parentNode.addEventListener('keydown',function(e){if(e.key==='Enter')open()})});
 })();
+
+fetch('/api/gallery').then(function(r){return r.json()}).then(function(list){
+ var g=document.querySelector('#work .grid');if(!g)return;
+ list.slice().reverse().forEach(function(p){var d=document.createElement('div'),i=new Image(),s=document.createElement('span');d.className='tile rv in';i.src=p.url;i.alt=p.caption||'KhusNoor makeup';i.loading='lazy';s.textContent=p.caption||'';d.append(i,s);g.prepend(d)});
+}).catch(function(){});

@@ -1,0 +1,4 @@
+create table gallery (id bigint generated always as identity primary key, url text not null, public_id text not null, caption text, created_at timestamptz default now());
+create table leads (id bigint generated always as identity primary key, name text, service text, date text, location text, created_at timestamptz default now());
+alter table gallery enable row level security;
+alter table leads enable row level security;
