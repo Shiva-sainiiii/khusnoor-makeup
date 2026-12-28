@@ -8,6 +8,10 @@ export async function GET(req) {
   } catch (e) { return Response.json({ error: e.message }, { status: 500 }); }
 }
 export async function POST(req) {
+  try { return await handle(req); }
+  catch (e) { return Response.json({ error: e.message }, { status: 500 }); }
+}
+async function handle(req) {
   const b = await req.json();
   if (b.action === "login") {
     if (!process.env.ADMIN_PASSWORD || !process.env.ADMIN_SECRET || b.password !== process.env.ADMIN_PASSWORD) {
