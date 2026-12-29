@@ -4,3 +4,4 @@ alter table gallery enable row level security;
 alter table leads enable row level security;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on public.gallery, public.leads to service_role;
+alter table public.gallery add column if not exists kind text not null default 'gallery', add column if not exists url2 text, add column if not exists public_id2 text;

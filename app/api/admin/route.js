@@ -24,13 +24,18 @@ async function handle(req) {
   const timestamp = Math.floor(Date.now() / 1000);
   const cloud = process.env.CLOUDINARY_CLOUD_NAME, api_key = process.env.CLOUDINARY_API_KEY;
   if (b.action === "sign") return Response.json({ cloud, api_key, timestamp, folder: "khusnoor", signature: await sign({ folder: "khusnoor", timestamp }) });
-  if (b.action === "add") await db("gallery", { method: "POST", body: JSON.stringify({ url: b.url, public_id: b.public_id, caption: b.caption }) });
+  if (b.action === "logout") return Response.json({ ok: true }, { headers: { "Set-Cookie": "kn_admin=; Path=/; Max-Age=0" } });
+  if (b.action === "add") {
+    if (!/^(gallery|ba|slot:[a-z0-9-]+)$/.test(b.kind)) return Response.json({ error: "Invalid type" }, { status: 400 });
+    const { kind, url, public_id, url2, public_id2, caption } = b;
+    await db("gallery", { method: "POST", body: JSON.stringify({ kind, url, public_id, url2, public_id2, caption }) });
+  }
   if (b.action === "delete" && ["gallery", "leads"].includes(b.table)) {
     const id = Number(b.id);
     if (b.table === "gallery") {
       const [row] = await db(`gallery?id=eq.${id}`);
-      if (row) {
-        const body = new URLSearchParams({ public_id: row.public_id, timestamp, api_key, signature: await sign({ public_id: row.public_id, timestamp }) });
+      for (const public_id of [row?.public_id, row?.public_id2].filter(Boolean)) {
+        const body = new URLSearchParams({ public_id, timestamp, api_key, signature: await sign({ public_id, timestamp }) });
         await fetch(`https://api.cloudinary.com/v1_1/${cloud}/image/destroy`, { method: "POST", body });
       }
     }

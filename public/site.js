@@ -142,7 +142,19 @@ document.getElementById('f').addEventListener('submit',function(e){
     img.parentNode.addEventListener('click',open);img.parentNode.addEventListener('keydown',function(e){if(e.key==='Enter')open()})});
 })();
 
+document.addEventListener('input',function(e){var c=e.target.closest('.cmp');if(c)c.style.setProperty('--p',e.target.value+'%')});
 fetch('/api/gallery').then(function(r){return r.json()}).then(function(list){
- var g=document.querySelector('#work .grid');if(!g)return;
- list.slice().reverse().forEach(function(p){var d=document.createElement('div'),i=new Image(),s=document.createElement('span');d.className='tile rv in';i.src=p.url;i.alt=p.caption||'KhusNoor makeup';i.loading='lazy';s.textContent=p.caption||'';d.append(i,s);g.prepend(d)});
+ var opt=function(u){return u.replace('/upload/','/upload/f_auto,q_auto,w_1000/')},seen={};
+ list.forEach(function(p){if(p.sel&&!seen[p.sel]){seen[p.sel]=1;var t=document.querySelector(p.sel);if(t)t.src=opt(p.url)}});
+ list.slice().reverse().forEach(function(p){
+  var d=document.createElement('div'),g;
+  if(p.kind==='ba'&&(g=document.querySelector('.ba-grid'))){
+   d.className='ba';d.innerHTML='<h3></h3><div class="cmp"><img alt="After"><img class="b" alt="Before"><span>Before</span><span>After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>';
+   d.querySelector('h3').textContent=p.caption||'New look';var m=d.querySelectorAll('img');m[0].src=opt(p.url2);m[1].src=opt(p.url);g.prepend(d)
+  }else if(p.kind==='gallery'&&(g=document.querySelector('#work .grid'))){
+   var i=new Image(),c=document.createElement('span');d.className='tile rv in';i.src=opt(p.url);i.alt=p.caption||'KhusNoor makeup';i.loading='lazy';c.textContent=p.caption||'';d.append(i,c);g.prepend(d)
+  }
+ });
 }).catch(function(){});
+document.addEventListener('click',function(e){var t=e.target.closest('#work .tile'),i=t&&t.querySelector('img');if(!i)return;var d=document.createElement('div'),m=new Image();d.className='lb';m.src=i.src;d.appendChild(m);d.onclick=function(){d.remove()};document.body.appendChild(d)});
+document.addEventListener('keydown',function(e){var d=document.querySelector('.lb');if(d&&e.key==='Escape')d.remove()});
