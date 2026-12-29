@@ -1,4 +1,4 @@
-export const dynamic = "force-static";
+import { SITE } from "../lib/business";
 export default function sitemap() {
-  return [{ url: process.env.NEXT_PUBLIC_SITE_URL || "https://khusnoormakeup.in" }];
+  return [{ url: SITE + "/", lastModified: "2026-12-29", images: [SITE + "/og.jpg"] }];
 }

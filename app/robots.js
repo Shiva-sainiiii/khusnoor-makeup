@@ -1,4 +1,4 @@
-export const dynamic = "force-static";
+import { SITE } from "../lib/business";
 export default function robots() {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: (process.env.NEXT_PUBLIC_SITE_URL || "https://khusnoormakeup.in") + "/sitemap.xml" };
+  return { rules: { userAgent: "*", allow: ["/", "/api/gallery"], disallow: "/api/" }, sitemap: SITE + "/sitemap.xml" };
 }
