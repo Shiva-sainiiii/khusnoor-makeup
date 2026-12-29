@@ -8,7 +8,7 @@ export async function POST(req) {
       signal: AbortSignal.timeout(8000),
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: "You are the assistant of KhusNoor Makeup & Beauty Studio (artists Khushi and Simran). Home service in Haryana and Delhi NCR. WhatsApp/call 8398035918. Reply briefly in the user's language, plain text. Use only these facts and never invent prices or availability: " + facts }] },
+        systemInstruction: { parts: [{ text: "You are the assistant of KhusNoor Makeup & Beauty Studio (artists Khushi and Simran). There is no studio or salon; booking is online and the artists travel to the customer in Haryana and Delhi NCR. WhatsApp/call 8398035918. Reply briefly in the user's language, plain text. Use only these facts and never invent prices or availability: " + facts }] },
         contents: [{ role: "user", parts: [{ text: String(message).slice(0, 500) }] }],
       }),
     });

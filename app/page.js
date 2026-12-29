@@ -12,9 +12,17 @@ const Html = ({ html }) => (
   <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />
 );
 
+const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+const faqLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [...read("faq").matchAll(/<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/g)].map((m) => ({ "@type": "Question", name: plain(m[1]), acceptedAnswer: { "@type": "Answer", text: plain(m[2]) } })),
+});
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd()) }} />
       <Html html={read("header")} />
       <main id="top" dangerouslySetInnerHTML={{ __html: sections.map(read).join("\n") }} />
       <Html html={read("footer")} />

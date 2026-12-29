@@ -25,7 +25,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   {k:['party','glam','engagement','sangeet','hd','basic','premium','price','prices','rate','rates','cost','kitna','charges','pricing'],a:'Party makeup: <b>Classic ₹2,000</b>, <b>Basic Glam ₹3,000</b>, <b>Premium ₹4,000</b>, <b>Luxury ₹5,000</b>. Engagement makeup is <b>₹8,000</b>.'},
   {k:['skin','package','packages','facial','wax','waxing','cleanup','detan','de-tan','bleach','threading','beauty','pamper','glow'],a:'Skin &amp; beauty packages (festival offer): <b>Fresh cleanse ₹999</b>, <b>Soft skin ₹1,499</b>, <b>Brighter you ₹1,999</b>, <b>Pamper ₹2,499</b>. Ask us for the current rates when you book.'},
   {k:['hair','hairstyle','styling','bun','ponytail','curls','waves'],a:'We do waves, high ponytails, buns and crystal-detail styles, finished with your accessories. Tell us your outfit and we will plan the hairstyle together with your makeup.'},
-  {k:['where','location','area','city','travel','home','service','haryana','delhi','ncr','panipat','kahan'],a:'We come to your home across Haryana and Delhi NCR. Home service charges depend on your location and are shared when you book.'},
+  {k:['where','location','area','city','travel','home','service','haryana','delhi','ncr','area','panipat','kahan'],a:'We come to your home across Haryana and Delhi NCR. Travel charges depend on your location and are shared when you book.'},
   {k:['book','booking','date','available','availability','appointment','reserve'],a:'Easy! Fill the <a href="#book">booking form</a> and it opens WhatsApp with your details, or call <a href="tel:+918398035918">83980 35918</a>. We confirm availability and the quote on WhatsApp.'},
   {k:['contact','call','phone','number','whatsapp','instagram','insta','talk'],a:'Call or WhatsApp us on <a href="tel:+918398035918">83980 35918</a>. You can also see our work on Instagram <a href="https://instagram.com/khusnoor_makeup" target="_blank" rel="noopener">@khusnoor_makeup</a>.'},
   {k:['who','khushi','simran','artist','team','freelance'],a:'KhusNoor is run by freelance artists Khushi and Simran, so you deal directly with the people who do your makeup.'},
@@ -34,7 +34,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   {k:['hi','hii','hello','hey','namaste'],a:'Hello! 👋 Ask me about bridal makeup, party prices, skin packages or home service.'}
  ];
  var fallback='I am not sure about that one. The quickest way is to ask Khushi &amp; Simran directly: <a href="'+waLink+'" target="_blank" rel="noopener">chat on WhatsApp</a>.';
- var CHIPS=['Bridal makeup','Party prices','Skin packages','Home service','Book a date'];
+ var CHIPS=['Bridal makeup','Party prices','Skin packages','Travel area','Book a date'];
  var chat=document.getElementById('chat'),body=document.getElementById('chatBody'),chips=document.getElementById('chips'),
      fab=document.getElementById('chatFab'),tip=document.getElementById('chatTip'),form=document.getElementById('chatForm'),inp=document.getElementById('chatInput');
  var greeted=false,opened=false;
