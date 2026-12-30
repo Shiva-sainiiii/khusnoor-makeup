@@ -3,8 +3,8 @@ const no = () => Response.json({ error: "Login karein" }, { status: 401 });
 export async function GET(req) {
   if (!(await isAdmin(req))) return no();
   try {
-    const [gallery, leads] = await Promise.all([db("gallery?order=id.desc"), db("leads?order=id.desc&limit=200")]);
-    return Response.json({ gallery, leads });
+    const [gallery, leads, feedback] = await Promise.all([db("gallery?order=id.desc"), db("leads?order=id.desc&limit=200"), db("feedback?order=id.desc&limit=200").catch(() => [])]);
+    return Response.json({ gallery, leads, feedback });
   } catch (e) { return Response.json({ error: e.message }, { status: 500 }); }
 }
 export async function POST(req) {
@@ -25,12 +25,13 @@ async function handle(req) {
   const cloud = process.env.CLOUDINARY_CLOUD_NAME, api_key = process.env.CLOUDINARY_API_KEY;
   if (b.action === "sign") return Response.json({ cloud, api_key, timestamp, folder: "khusnoor", signature: await sign({ folder: "khusnoor", timestamp }) });
   if (b.action === "logout") return Response.json({ ok: true }, { headers: { "Set-Cookie": "kn_admin=; Path=/; Max-Age=0" } });
+  if (b.action === "approve") await db(`feedback?id=eq.${Number(b.id)}`, { method: "PATCH", body: JSON.stringify({ approved: !!b.approved }) });
   if (b.action === "add") {
     if (!/^(gallery|ba|slot:[a-z0-9-]+)$/.test(b.kind)) return Response.json({ error: "Invalid type" }, { status: 400 });
     const { kind, url, public_id, url2, public_id2, caption } = b;
     await db("gallery", { method: "POST", body: JSON.stringify({ kind, url, public_id, url2, public_id2, caption }) });
   }
-  if (b.action === "delete" && ["gallery", "leads"].includes(b.table)) {
+  if (b.action === "delete" && ["gallery", "leads", "feedback"].includes(b.table)) {
     const id = Number(b.id);
     if (b.table === "gallery") {
       const [row] = await db(`gallery?id=eq.${id}`);

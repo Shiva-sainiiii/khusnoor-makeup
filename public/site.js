@@ -158,3 +158,17 @@ fetch('/api/gallery').then(function(r){return r.json()}).then(function(list){
 }).catch(function(){});
 document.addEventListener('click',function(e){var t=e.target.closest('#work .tile'),i=t&&t.querySelector('img');if(!i)return;var d=document.createElement('div'),m=new Image();d.className='lb';m.src=i.src;d.appendChild(m);d.onclick=function(){d.remove()};document.body.appendChild(d)});
 document.addEventListener('keydown',function(e){var d=document.querySelector('.lb');if(d&&e.key==='Escape')d.remove()});
+
+/* feedback */
+(function(){
+ var f=document.getElementById('fbForm'),list=document.getElementById('fbList');if(!f)return;
+ var msg=f.querySelector('.fb-msg'),btn=f.querySelector('button');
+ function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
+ fetch('/api/feedback').then(function(r){return r.json()}).then(function(d){d.forEach(function(x){var a=el('article','');a.append(el('b','★'.repeat(x.rating)),el('p',x.message),el('small',x.name+', '+x.service));list.append(a)})}).catch(function(){});
+ function burst(){var r=btn.getBoundingClientRect();for(var i=0;i<18;i++){var s=el('span',['💖','✨','🌸'][i%3]);s.className='burst';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+'px';s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(-Math.random()*220-40)+'px');document.body.append(s);setTimeout(function(n){n.remove()},1200,s)}}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();btn.disabled=true;msg.textContent='Sending...';
+  var x=f.elements;
+  fetch('/api/feedback',{method:'POST',body:JSON.stringify({name:x.n.value,service:x.s.value,rating:x.r.value,message:x.m.value,website:x.website.value})}).then(function(r){if(!r.ok)throw 0;f.reset();msg.textContent='Thank you! Your feedback will appear after we approve it.';burst()}).catch(function(){msg.textContent='Feedback was not sent. Please try again.'}).then(function(){btn.disabled=false});
+ });
+})();

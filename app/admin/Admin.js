@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import SLOTS from "../../lib/slots";
-const TABS = [["gallery", "Gallery"], ["ba", "Before / After"], ["site", "Website photos"], ["leads", "Enquiries"]];
+const TABS = [["gallery", "Gallery"], ["ba", "Before / After"], ["site", "Website photos"], ["leads", "Enquiries"], ["feedback", "Feedback"]];
 const call = async (body) => {
   const r = await fetch("/api/admin", body ? { method: "POST", body: JSON.stringify(body) } : undefined);
   const d = await r.json();
@@ -43,7 +43,12 @@ export default function Admin() {
     <main className="adm">
       <header><img src="/avatar.png" alt="" width="48" height="48" /><h2>KhusNoor Admin</h2><a href="/" target="_blank">View site</a><button onClick={async () => { await call({ action: "logout" }); location.reload(); }}>Logout</button></header>
       <nav className="adm-tabs">{TABS.map(([k, n]) => <button key={k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); }}>{n}</button>)}</nav>
-      {tab === "leads" ? (
+      {tab === "feedback" ? (
+        <>
+          {!data.feedback?.length && <p>Abhi koi feedback nahi.</p>}
+          {data.feedback?.map((x) => <div className="adm-card" key={x.id}><b>{x.name}</b> · {x.service} · {"★".repeat(x.rating)}<p>{x.message}</p><button onClick={() => run(() => call({ action: "approve", id: x.id, approved: !x.approved }))}>{x.approved ? "Hide from website" : "Show on website"}</button> <button onClick={() => del("feedback", x.id)}>Delete</button></div>)}
+        </>
+      ) : tab === "leads" ? (
         <>
           {data.leads.length === 0 && <p>Abhi koi enquiry nahi.</p>}
           {data.leads.map((l) => <div className="adm-card" key={l.id}><b>{l.name}</b> · {l.service}<br />Date: {l.date || "-"} · {l.location}<br /><small>{new Date(l.created_at).toLocaleString("en-IN")}</small> <button onClick={() => del("leads", l.id)}>Delete</button></div>)}
