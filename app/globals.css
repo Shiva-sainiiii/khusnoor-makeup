@@ -575,3 +575,9 @@ img.av{width:38px;height:38px;border-radius:50%;background:#fff}
 /* rating fix: radio chhupao, sirf stars dikhao */
 .fb .fb-stars input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0;margin:0;pointer-events:none}
 .fb .fb-stars legend{float:none;margin:0 auto}
+
+.fb-live article[hidden],.fb-more[hidden]{display:none}
+.fb-live.all{flex-wrap:wrap;overflow:visible}
+.fb-more{display:block;margin:6px auto 0}
+.fb .dd-btn{padding:12px;border-radius:10px}
+.fb .dd-list button{color:var(--ink)}
