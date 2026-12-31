@@ -572,3 +572,6 @@ img.av{width:38px;height:38px;border-radius:50%;background:#fff}
 @keyframes shine{60%,100%{left:130%}}
 @media(max-width:560px){.fb{padding:22px 16px}.fb-two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.insta,.insta svg,.burst,.hero .row .btn::after{animation:none!important}}
+/* rating fix: radio chhupao, sirf stars dikhao */
+.fb .fb-stars input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0;margin:0;pointer-events:none}
+.fb .fb-stars legend{float:none;margin:0 auto}
